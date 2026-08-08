@@ -1,0 +1,863 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>นำเสนอ JavaScript</title>
+
+<style>
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f4f8ff;
+    color: #263238;
+    line-height: 1.7;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #1565c0;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #bbdefb;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    color: #1565c0;
+    margin-bottom: 10px;
+}
+
+.hero h2 {
+    font-size: 30px;
+    color: #37474f;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #1565c0;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0d47a1;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   SECTION
+========================= */
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    color: #1565c0;
+}
+
+.section-title p {
+    color: #607d8b;
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    color: #1565c0;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+.timeline {
+    max-width: 800px;
+    margin: auto;
+}
+
+.timeline-item {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 5px solid #1565c0;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.timeline-item h3 {
+    color: #1565c0;
+}
+
+/* =========================
+   CODE BOX
+========================= */
+.code-box {
+    background: #263238;
+    color: #e0f7fa;
+    padding: 25px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.code-box code {
+    font-family: Consolas, monospace;
+    font-size: 15px;
+}
+
+/* =========================
+   COMPARISON
+========================= */
+.compare {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.compare-box {
+    padding: 30px;
+    border-radius: 15px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.compare-box h3 {
+    color: #1565c0;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   DEMO
+========================= */
+.demo {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.demo h3 {
+    color: #1565c0;
+    margin-bottom: 15px;
+}
+
+.demo button {
+    border: none;
+    background: #1565c0;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.demo button:hover {
+    background: #0d47a1;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1565c0;
+}
+
+/* =========================
+   SUMMARY
+========================= */
+.summary {
+    background: #e3f2fd;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.summary ul {
+    padding-left: 25px;
+}
+
+.summary li {
+    margin-bottom: 10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: #1565c0;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+
+    .compare {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+<nav>
+
+    <div class="logo">JavaScript</div>
+
+    <ul>
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#about">คืออะไร</a></li>
+        <li><a href="#work">การทำงาน</a></li>
+        <li><a href="#basic">พื้นฐาน</a></li>
+        <li><a href="#demo">ทดลอง</a></li>
+        <li><a href="#summary">สรุป</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- =========================
+     HOME
+========================= -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>JavaScript</h1>
+
+        <h2>หลักการทำงานและโครงสร้างพื้นฐาน</h2>
+
+        <p>
+            ภาษาโปรแกรมที่ช่วยเพิ่มความสามารถในการโต้ตอบ
+            และสร้างเว็บไซต์แบบไดนามิก
+        </p>
+
+        <a href="#about" class="btn">
+            เริ่มเรียนรู้
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+<section id="about">
+
+    <div class="section-title">
+
+        <h2>JavaScript คืออะไร?</h2>
+
+        <p>ความหมายและความสำคัญของ JavaScript</p>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">💻</div>
+
+            <h3>ความหมาย</h3>
+
+            <p>
+                JavaScript คือภาษาสคริปต์ที่ใช้เพิ่ม
+                ความสามารถและการโต้ตอบให้กับเว็บไซต์
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">📚</div>
+
+            <h3>ประวัติ</h3>
+
+            <p>
+                JavaScript เริ่มพัฒนาในปี 1995
+                โดย Brendan Eich สำหรับใช้กับ
+                เว็บเบราว์เซอร์ Netscape
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">⭐</div>
+
+            <h3>ความสำคัญ</h3>
+
+            <p>
+                ช่วยให้เว็บไซต์สามารถตอบสนอง
+                ต่อการกระทำของผู้ใช้ได้
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HISTORY
+========================= -->
+<section>
+
+    <div class="section-title">
+
+        <h2>ประวัติความเป็นมา</h2>
+
+        <p>พัฒนาการของ JavaScript</p>
+
+    </div>
+
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>1995</h3>
+
+            <p>
+                Brendan Eich พัฒนา JavaScript
+                เพื่อใช้กับ Netscape Navigator
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>เริ่มได้รับความนิยม</h3>
+
+            <p>
+                JavaScript ได้รับความนิยมเพิ่มขึ้น
+                เนื่องจากสามารถทำให้เว็บไซต์มีการโต้ตอบกับผู้ใช้
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>ปัจจุบัน</h3>
+
+            <p>
+                JavaScript ถูกใช้อย่างแพร่หลาย
+                ในการพัฒนาเว็บไซต์และ Web Application
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     WORK
+========================= -->
+<section id="work">
+
+    <div class="section-title">
+
+        <h2>การทำงานของ JavaScript</h2>
+
+        <p>JavaScript ทำงานร่วมกับ Web Browser</p>
+
+    </div>
+
+
+    <div class="compare">
+
+        <div class="compare-box">
+
+            <h3>Client-side</h3>
+
+            <p>
+                JavaScript สามารถทำงานบนเครื่อง
+                ของผู้ใช้งานผ่าน Web Browser
+            </p>
+
+        </div>
+
+
+        <div class="compare-box">
+
+            <h3>HTML + CSS</h3>
+
+            <p>
+                HTML สร้างโครงสร้าง
+                CSS ตกแต่ง และ JavaScript
+                เพิ่มการทำงาน
+            </p>
+
+        </div>
+
+
+        <div class="compare-box">
+
+            <h3>Web Browser</h3>
+
+            <p>
+                Browser จะอ่านและประมวลผล
+                JavaScript เพื่อแสดงผลบนเว็บไซต์
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROCESS
+========================= -->
+<section>
+
+    <div class="section-title">
+
+        <h2>ขั้นตอนการทำงาน</h2>
+
+    </div>
+
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>1. ผู้ใช้เปิดเว็บไซต์</h3>
+            <p>Browser โหลดไฟล์ HTML, CSS และ JavaScript</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2. Browser ประมวลผล</h3>
+            <p>JavaScript Engine อ่านและประมวลผลคำสั่ง</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>3. JavaScript ทำงาน</h3>
+            <p>คำสั่ง JavaScript เปลี่ยนแปลงหรือควบคุมหน้าเว็บ</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>4. แสดงผล</h3>
+            <p>ผู้ใช้เห็นผลลัพธ์ที่เปลี่ยนแปลงบนหน้าเว็บไซต์</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BASIC
+========================= -->
+<section id="basic">
+
+    <div class="section-title">
+
+        <h2>โครงสร้างพื้นฐานของ JavaScript</h2>
+
+        <p>ตัวอย่างการเขียน JavaScript</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>1. การเขียน JavaScript ใน HTML</h3>
+
+        <p>
+            สามารถใช้แท็ก
+            <b>&lt;script&gt;</b>
+            เพื่อเขียน JavaScript ภายใน HTML
+        </p>
+
+        <div class="code-box">
+
+<code>
+&lt;script&gt;
+
+    alert("สวัสดี JavaScript");
+
+&lt;/script&gt;
+</code>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <h3>2. การเชื่อมไฟล์ JavaScript</h3>
+
+        <p>
+            สามารถสร้างไฟล์ JavaScript แยกเป็นไฟล์
+            เช่น <b>script.js</b>
+        </p>
+
+        <div class="code-box">
+
+<code>
+&lt;script src="script.js"&gt;&lt;/script&gt;
+</code>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <h3>3. การเขียนคำสั่ง</h3>
+
+        <div class="code-box">
+
+<code>
+let name = "ภัทราวดี";
+
+console.log(name);
+
+alert("สวัสดี " + name);
+</code>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <h3>4. Comment</h3>
+
+        <p>
+            Comment ใช้สำหรับเขียนคำอธิบาย
+            และจะไม่ถูกประมวลผล
+        </p>
+
+        <div class="code-box">
+
+<code>
+// Comment แบบบรรทัดเดียว
+
+/*
+   Comment
+   หลายบรรทัด
+*/
+
+</code>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     REAL EXAMPLE
+========================= -->
+<section>
+
+    <div class="section-title">
+
+        <h2>ตัวอย่างการใช้งาน</h2>
+
+        <p>การใช้ JavaScript เปลี่ยนข้อความ</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3 id="message">
+            สวัสดี! กดปุ่มเพื่อเปลี่ยนข้อความ
+        </h3>
+
+        <div class="code-box">
+
+<code>
+function showMessage() {
+
+    document.getElementById("message")
+    .innerHTML = "ยินดีต้อนรับสู่ JavaScript!";
+
+}
+</code>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     DEMO
+========================= -->
+<section id="demo">
+
+    <div class="section-title">
+
+        <h2>ทดลอง JavaScript</h2>
+
+        <p>กดปุ่มเพื่อดูการทำงาน</p>
+
+    </div>
+
+
+    <div class="demo">
+
+        <h3 id="demoText">
+            พร้อมทดลอง JavaScript หรือยัง?
+        </h3>
+
+        <button onclick="showDemo()">
+            คลิกที่นี่
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SUMMARY
+========================= -->
+<section id="summary">
+
+    <div class="section-title">
+
+        <h2>สรุป</h2>
+
+    </div>
+
+
+    <div class="summary">
+
+        <ul>
+
+            <li>
+                JavaScript เป็นภาษาที่ใช้เพิ่มการทำงานให้เว็บไซต์
+            </li>
+
+            <li>
+                สามารถทำงานผ่าน Web Browser
+            </li>
+
+            <li>
+                ทำงานร่วมกับ HTML และ CSS
+            </li>
+
+            <li>
+                สามารถสร้างเว็บไซต์ที่มีการโต้ตอบกับผู้ใช้
+            </li>
+
+            <li>
+                สามารถเขียนภายใน HTML หรือแยกเป็นไฟล์ .js
+            </li>
+
+            <li>
+                Comment ใช้สำหรับอธิบายโค้ด
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer>
+
+    <p>
+        JavaScript Presentation
+    </p>
+
+    <p>
+        จัดทำเพื่อการศึกษา
+    </p>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+<script>
+
+function showDemo() {
+
+    document.getElementById("demoText").innerHTML =
+        "JavaScript ทำงานเรียบร้อยแล้ว! 🎉";
+
+    document.getElementById("result").innerHTML =
+        "นี่คือตัวอย่างการเปลี่ยนแปลงข้อมูลบนหน้าเว็บ";
+
+}
+
+</script>
+
+</body>
+</html>
+```
